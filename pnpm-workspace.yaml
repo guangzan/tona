@@ -96,6 +96,9 @@ overrides:
   '@babel/core@7': '7.29.6'
   'vite@8': '8.1.6'
   '@vitest/browser@5': '5.0.5'
+  # Dependabot 安全告警（2026-12-02）：@rspress/core 文档站带入的 react-router
+  'react-router@7': '7.18.7'
+  'react-router-dom@7': '7.18.7'
 peerDependencyRules:
   allowAny:
     - vite
