@@ -5,69 +5,73 @@ packages:
   - website
 
 catalog:
-  '@clack/prompts': ^1.1.0
-  '@iconify-json/carbon': ^1.2.19
-  '@preact/preset-vite': ^2.10.4
-  '@preact/signals': ^2.8.2
-  '@tailwindcss/vite': ^4.2.1
-  '@types/cross-spawn': ^6.0.6
-  '@types/jquery': ^4.0.0
-  '@types/node': ^25.5.0
-  '@vitejs/plugin-vue': ^6.0.5
+  '@clack/prompts': ^1.9.0
+  '@iconify-json/carbon': ^1.2.30
+  '@preact/preset-vite': ^2.10.6
+  '@preact/signals': ^2.12.0
+  '@tailwindcss/vite': ^4.3.5
+  '@types/jquery': ^4.0.1
+  '@types/node': ^26.6.12
+  '@vitejs/plugin-vue': ^6.1.1
   # 与下方 vitest 5.0.3 配套（vitest@5 要求 @vitest/ui@5）
   '@vitest/ui': 5.0.5
-  bumpp: ^11.0.1
+  bumpp: ^12.3.0
   canvas-confetti: ^1.9.4
   class-variance-authority: ^0.7.1
   clsx: ^2.1.1
-  cross-spawn: ^7.1.0
-  es-toolkit: ^1.45.1
+  cross-spawn: ^8.0.0
+  es-toolkit: ^1.54.0
   esno: ^4.8.0
   happy-dom: ^21.0.4
-  lint-staged: ^16.4.0
-  lucide: ^0.577.0
-  lucide-preact: ^0.577.0
+  lint-staged: ^17.7.0
+  lucide: ^1.91.0
+  lucide-preact: ^1.91.0
   mri: ^1.2.0
   notyf: ^3.10.0
   picocolors: ^1.1.1
-  preact: ^10.29.0
-  prettier: ^3.8.1
-  sass: ^1.98.0
-  simple-git-hooks: ^2.13.1
+  preact: ^11.3.0
+  prettier: ^3.10.2
+  sass: ^1.109.0
+  simple-git-hooks: ^2.14.0
   stylelint: 16.23.1
   stylelint-config-standard: 39.0.0
   stylelint-order: 7.0.0
   stylelint-selector-bem-pattern: 4.0.1
-  tailwind-merge: ^3.5.0
-  tailwindcss: ^4.2.1
-  taze: ^19.10.0
-  terser: ^5.51.3
+  tailwind-merge: ^3.7.3
+  tailwindcss: ^4.3.5
+  taze: ^21.3.0
+  terser: ^5.51.4
   tw-animate-css: ^1.4.0
-  typescript: ^5.9.3
-  unocss: ^66.6.6
-  unplugin-vue-components: ^31.0.0
+  typescript: ^7.0.2
+  unocss: ^66.14.0
+  unplugin-vue-components: ^32.1.0
   vite: npm:@voidzero-dev/vite-plus-core@latest
   vite-bundle-analyzer: latest
   vite-plugin-html: ^3.2.2
-  vite-plugin-pwa: ^1.2.0
-  vite-plugin-singlefile: ^2.3.2
-  vite-plugin-svgr: ^4.5.0
+  vite-plugin-pwa: ^2.0.0
+  vite-plugin-singlefile: ^2.3.4
+  vite-plugin-svgr: ^5.2.0
   vitest: 5.0.5
-  vue: ^3.5.30
+  vue: ^3.5.47
   ogl: ^1.0.11
-  motion: ^12.38.0
-  '@tailwindcss/typography': ^0.5.19
+  motion: ^15.0.2
+  '@tailwindcss/typography': ^0.5.20
   zx: ^8.8.5
   gradient-string: '^3.0.0'
   vite-plus: latest
-  "@base-ui/react": "^1.3.0"
-  "@chenglou/pretext": "^0.0.5"
+  "@base-ui/react": "^1.9.0"
+  "@chenglou/pretext": "^1.0.0"
 
-onlyBuiltDependencies:
-  - '@parcel/watcher'
-  - '@tailwindcss/oxide'
-  - esbuild
-  - simple-git-hooks
+# lucide 1.91.0 发布不足 24h，pnpm 12 默认的 minimumReleaseAge 会拒装，
+# 这一条放行让 CI 的 --frozen-lockfile 也能过；发布满 24h 后可删除。
+minimumReleaseAgeExclude:
+  - lucide-preact@1.91.0
+  - lucide@1.91.0
+allowBuilds:
+  '@parcel/watcher': true
+  '@tailwindcss/oxide': true
+  esbuild: true
+  simple-git-hooks: true
 overrides:
   vite: 'catalog:'
   vitest: 'catalog:'

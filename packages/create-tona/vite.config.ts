@@ -8,7 +8,15 @@ export default defineConfig({
     minify: true,
     fixedExtension: false,
     deps: {
-      onlyBundle: ['picocolors', 'sisteransi', '@clack/core', '@clack/prompts'],
+      onlyBundle: [
+        'picocolors',
+        'sisteransi',
+        '@clack/core',
+        '@clack/prompts',
+        'fast-string-width',
+        'fast-string-truncated-width',
+        'fast-wrap-ansi',
+      ],
     },
   },
 })

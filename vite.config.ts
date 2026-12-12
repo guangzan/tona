@@ -17,10 +17,6 @@ export default defineConfig({
     rules: {
       'no-explicit-any': 'off',
       'no-non-null-assertion': 'off',
-      'no-static-element-interactions': 'off',
-      'use-key-with-click-events': 'off',
-      'no-svg-without-title': 'off',
-      'no-banned-types': 'off',
     },
   },
 })

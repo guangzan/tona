@@ -14,7 +14,6 @@
     "mri": "catalog:"
   },
   "devDependencies": {
-    "@types/cross-spawn": "catalog:",
     "@types/node": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
