@@ -14,7 +14,6 @@
       "react-dom": ["./node_modules/preact/compat/"],
       "@/*": ["./src/*"]
     },
-    "baseUrl": ".",
     "allowImportingTsExtensions": true,
     "strict": true,
     "noFallthroughCasesInSwitch": true,

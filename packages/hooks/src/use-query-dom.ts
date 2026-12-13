@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'preact/hooks'
 
-interface UseQueryDomOptions<T> {
+export interface UseQueryDomOptions<T> {
   selector: string
   observe?: boolean
   queryFn: (el: Element | null) => T | null
@@ -11,7 +11,7 @@ interface UseQueryDomOptions<T> {
   ajaxUrl?: string | string[]
 }
 
-interface UseQueryDomResult<T> {
+export interface UseQueryDomResult<T> {
   data: T | null
   isPending: boolean
 }

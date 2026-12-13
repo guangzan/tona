@@ -12,9 +12,9 @@
     "tona": "latest"
   },
   "devDependencies": {
-    "@types/node": "^25.5.0",
+    "@types/node": "^26.6.12",
     "tona-vite": "latest",
-    "typescript": "~5.9.3",
+    "typescript": "~7.0.2",
     "vite": "latest"
   }
 }

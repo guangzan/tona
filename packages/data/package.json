@@ -18,7 +18,7 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "build": "tsx scripts/build.ts",
+    "build": "node scripts/build.ts",
     "dev": "vp pack --watch"
   },
   "devDependencies": {

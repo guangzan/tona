@@ -28,7 +28,7 @@
     "@types/node": "latest",
     "tailwindcss": "latest",
     "tona-vite": "latest",
-    "typescript": "~5.9.3",
+    "typescript": "~7.0.2",
     "vite": "latest"
   }
 }

@@ -1,4 +1,4 @@
-import spawn from 'cross-spawn'
+import { spawnSync } from 'cross-spawn'
 import type {
   CliArgs,
   PackageManager,
@@ -30,7 +30,7 @@ export class ProjectContextImpl implements ProjectContext {
     this.packageName = ''
     this.template = this.initTemplate()
     this.pkgManager = this.initPkgManager()
-    this.initGit = argv.git
+    this.initGit = argv.git ?? false
     this.shouldInstall = argv.install || argv.immediate
     this.shouldStart = argv.immediate
     this.registry = undefined
@@ -96,7 +96,7 @@ export class ProjectContextImpl implements ProjectContext {
     let pkgManager: PackageManager = pkgInfo ? pkgInfo.name : 'npm'
 
     const hasPnpm =
-      spawn.sync('pnpm', ['--version'], { stdio: 'ignore' }).status === 0
+      spawnSync('pnpm', ['--version'], { stdio: 'ignore' }).status === 0
     if (hasPnpm) {
       pkgManager = 'pnpm'
     }
