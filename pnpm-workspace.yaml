@@ -67,6 +67,7 @@ catalog:
 minimumReleaseAgeExclude:
   - lucide-preact@1.91.0
   - lucide@1.91.0
+  - node-html-parser@9.0.23
 allowBuilds:
   '@parcel/watcher': true
   '@tailwindcss/oxide': true
@@ -87,8 +88,8 @@ overrides:
   'picomatch@2': '2.3.2'
   'picomatch@4': '4.0.7'
   'source-map-js': '1.2.2'
-  'postcss@8': '8.5.31'
-  'postcss-selector-parser@7': '7.1.6'
+  'postcss@8': '8.5.35'
+  'postcss-selector-parser@7': '7.2.1'
   'colord': '2.9.4'
   'defu@6': '6.1.7'
   'ajv@8': '8.18.0'
@@ -98,13 +99,17 @@ overrides:
   'rollup@4': '4.59.0'
   'preact@10': '10.29.0'
   '@babel/core@7': '7.29.6'
-  'vite@8': '8.1.6'
+  'vite@8': '8.4.5'
   '@vitest/browser@5': '5.0.5'
   # Dependabot 安全告警（2026-12-02）：@rspress/core 文档站带入的 react-router
   'react-router@7': '7.18.7'
   'react-router-dom@7': '7.18.7'
   # vite-plugin-html → html-minifier-terser@6.1.0 仍解析到 terser 5.46.1（范围 ^5.10.0 允许 5.51.4）
   'terser@5': '5.51.4'
+  # Dependabot 安全告警（2026-12-24）：rehype-raw 链的 hast-util-raw 9.2.x 已改依赖 parse5 8（修复版 8.1.1）
+  'hast-util-raw': '9.2.2'
+  # node-html-parser 9 带 css-select 7 → css-what 8.1.0、domutils 4.1.x（修复版 4.1.0）
+  'node-html-parser': '9.0.23'
 peerDependencyRules:
   allowAny:
     - vite
