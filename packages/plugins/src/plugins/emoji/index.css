@@ -53,21 +53,28 @@
 }
 
 .emoji-list {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  /* 表情项宽窄不一（图片/单字符 emoji/多字符颜文字），按内容宽度自适应换行，
+     不用等宽 6 列 grid，否则颜文字会被挤进 ~40px 格子换行重叠 */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
   padding-right: 2px;
   max-height: 200px;
   overflow-y: auto;
   overflow-x: hidden;
   font-size: var(--emoji-font-emoji-size);
+  /* reset 的 body line-height:1 会让颜文字上下重叠 */
+  line-height: 1.5;
 }
 
 .emoji-list .emoji-item {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding-top: 6px;
-  padding-bottom: 6px;
+  flex: 0 0 auto;
+  min-width: 36px;
+  padding: 6px 8px;
+  white-space: nowrap;
   color: var(--emoji-text-emoji-color);
   cursor: pointer;
   box-sizing: border-box;

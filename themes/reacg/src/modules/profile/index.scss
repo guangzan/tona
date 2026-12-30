@@ -1,27 +1,38 @@
-#blog-news {
-  display: grid;
-  grid-column-gap: 8px;
-  grid-template-rows: 1fr auto;
-  grid-template-columns: auto 1fr;
-  grid-template-areas:
-    'avatar info'
-    'follow follow';
+// 仅在个人信息卡（avatar/info/follow）注入后才启用布局。
+// 不用 grid：公告容器（#sidebar_news_container）与个人信息卡同处 #blog-news，
+// grid 会把没有 grid-area 的公告 DOM 自动塞进剩余格子，导致公告与头像横向错位。
+// 改用 flex-wrap：头像 + 信息并排一行，关注按钮与公告内容各自独占整行。
+#blog-news.has-profile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: 8px;
+
+  > #profile_block,
+  > #sidebar_news_container {
+    flex: 0 0 100%;
+  }
 }
 
 .custom-avatar {
-  grid-area: avatar;
+  flex: 0 0 80px;
   width: 80px;
   height: 80px;
   border-radius: 2px;
 }
 
 .custom-info {
-  grid-area: info;
+  flex: 1 1 calc(100% - 88px);
+  min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   position: relative;
   overflow: hidden;
+  // 与上方公告正文留出 12px 间距（原先是 0，红框处贴在一起）
+  margin-top: 12px;
+  // reset 把 body line-height 设为 1，四行信息需要撑开行距
+  line-height: 1.7;
   .custom-name {
     display: inline-block;
     white-space: nowrap;
@@ -32,8 +43,7 @@
 }
 
 #profile_block {
-  grid-area: follow;
-  margin-top: 10px;
+  margin-top: 12px;
   font-size: 0;
   & > a {
     display: none;

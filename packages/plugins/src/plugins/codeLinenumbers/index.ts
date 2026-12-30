@@ -30,5 +30,10 @@ export function codeLinenumbers(_: Theme, devOptions?: CodeLinenumbersOptions) {
   if (!isMd()) {
     return
   }
+  // 博客园原生「代码行号」开启时，bundle 会用 highlightjs-line-numbers 渲染行号。
+  // 本插件若不跳过，会与原生行号叠加，出现两套重复行号。
+  if (window.enableCodeLineNumber) {
+    return
+  }
   buildLinenumbers()
 }

@@ -78,8 +78,22 @@ body {
 
   // 深色/浅色切换按钮：位于 navigator 末尾，靠右展示
   .mode-change {
+    display: flex;
+    align-items: center;
     margin-left: auto;
     list-style: none;
+
+    a {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      padding: 0 16px;
+    }
+
+    .icon {
+      width: 27px;
+      height: 27px;
+    }
   }
 
   .blogStats {
@@ -687,6 +701,25 @@ body {
   }
 }
 
+// 公告正文（#sidebar_news_content）：重置样式把 h1 margin 清零、body line-height 设为 1，
+// 导致公告文字、配图与下方个人信息贴在一起，这里统一 12px 区块间距 / 8px 组内间距。
+#sidebar_news_content {
+  // 博客园默认 margin-top: 10px，与卡片内 12px 节奏对齐
+  margin-top: 12px;
+
+  h1 {
+    line-height: 1.5;
+
+    img {
+      // 配图（公告里的常驻图）独占一行，去掉 inline 图片的基线间隙
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin-top: 8px;
+    }
+  }
+}
+
 #sidebar_scorerank {
   ul li {
     transform: none;
@@ -884,11 +917,16 @@ body {
 
       #green_channel_weibo,
       #green_channel_wechat {
+        // 分享按钮需要与前面的文字按钮保持一致的尺寸：给同样的 padding，
+        // 并把图标改成相对字号的尺寸（原先强制 24px 会让按钮比文字按钮更高）。
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 12px !important;
         background: none;
 
         img {
-          width: 24px;
-          height: 24px;
+          width: 1.2em;
+          height: 1.2em;
           margin-left: 0;
         }
       }

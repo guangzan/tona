@@ -50,7 +50,8 @@ const expectedOverrides: Record<string, Record<string, string>> = {
     '--donation-btn-colors': '#10ac84',
     '--donation-qrcode-background': 'var(--themeColor)',
     '--emoji-text-emoji-color': 'var(--color-basic-800)',
-    '--emoji-bg': 'var(--emoji-bg)',
+    // 原为 var(--emoji-bg) 自引用（变量循环 → 弹窗背景透明），修复为指向浅色底
+    '--emoji-bg': 'var(--color-basic-50)',
     '--emoji-border-color': 'var(--color-basic-300)',
     '--emoji-hover-bg': 'var(--color-basic-100)',
     '--emoji-hover-border-color': 'var(--color-basic-200)',
@@ -106,7 +107,8 @@ const expectedOverrides: Record<string, Record<string, string>> = {
     '--post-signature-border-radius': '2px',
     '--tool-menu-background': 'var(--color-basic-50)',
     '--emoji-text-emoji-color': 'var(--color-basic-800)',
-    '--emoji-bg': 'var(--emoji-bg)',
+    // 原为 var(--emoji-bg) 自引用（变量循环 → 弹窗背景透明），修复为指向浅色底
+    '--emoji-bg': 'var(--color-basic-50)',
     '--emoji-border-color': 'var(--color-basic-300)',
     '--emoji-hover-bg': 'var(--color-basic-100)',
     '--emoji-hover-border-color': 'var(--color-basic-200)',
@@ -114,12 +116,14 @@ const expectedOverrides: Record<string, Record<string, string>> = {
 }
 
 /**
- * 插件 CSS 引入数（geek 13 / reacg 26 / simple 14 / view 11）
- * geek 已移除 codeHighlight / codeLinenumbers / codeLang，代码高亮交给博客园原生
+ * 插件 CSS 引入数（geek 11 / reacg 20 / simple 14 / view 11）
+ * geek 已移除 codeHighlight / codeLinenumbers / codeLang，代码高亮交给博客园原生；
+ * geek/reacg 同时移除了 background/clickEffects/codeTrafficLight/colorMode/live2d/webTag
+ * 等空 CSS 插件的 @import（无任何样式，只触发 postcss「is empty」构建警告）。
  */
 const expectedImportCounts: Record<string, number> = {
-  geek: 13,
-  reacg: 26,
+  geek: 11,
+  reacg: 20,
   simple: 14,
   view: 11,
 }
@@ -193,6 +197,29 @@ describe('主题下游迁移：plugins.scss → plugins.css', () => {
         )
       }
       expect(scss, `${theme}: 不应再引用 plugins.scss`).not.toContain('plugins.scss')
+    }
+  })
+
+  it('不 @import 空的插件 CSS（避免 postcss "is empty" 构建警告）', () => {
+    const pluginsSrcRoot = path.resolve(
+      __dirname,
+      '../../packages/plugins/src/plugins',
+    )
+    for (const theme of themes) {
+      const css = fs.readFileSync(path.join(styleDir(theme), 'plugins.css'), 'utf8')
+      const imports = [
+        ...css.matchAll(/@import\s+'tona-plugins\/(.+?)\/index\.css'/g),
+      ]
+      for (const [, name] of imports) {
+        const srcFile = path.join(pluginsSrcRoot, name, 'index.css')
+        const content = fs.existsSync(srcFile)
+          ? fs.readFileSync(srcFile, 'utf8')
+          : ''
+        expect(
+          content.trim().length,
+          `${theme}: ${name}/index.css 为空，不应 @import`,
+        ).toBeGreaterThan(0)
+      }
     }
   })
 

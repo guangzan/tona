@@ -1,6 +1,8 @@
 .custom-qrcode {
+  display: block;
   width: 100%;
-  height: 248px;
+  /* 高度跟随图片原始宽高比，不再写死 248px（避免侧栏宽度变化时拉伸变形） */
+  height: auto;
 }
 
 .custom-qrcode-desc {
