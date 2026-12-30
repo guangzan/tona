@@ -1,4 +1,3 @@
-@import 'tona-plugins/codeTrafficLight/index.css';
 @import 'tona-plugins/codeCopy/index.css';
 @import 'tona-plugins/postMessage/index.css';
 @import 'tona-plugins/commentsAvatars/index.css';
@@ -9,7 +8,6 @@
 @import 'tona-plugins/license/index.css';
 @import 'tona-plugins/tools/index.css';
 @import 'tona-plugins/darkMode/index.css';
-@import 'tona-plugins/clickEffects/index.css';
 @import 'tona-plugins/musicPlayer/index.css';
 
 :root {

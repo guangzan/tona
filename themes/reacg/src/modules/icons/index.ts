@@ -21,8 +21,10 @@ function setModeIcon() {
   const darkIcon = iconInSvg(icons.dark)
   const lightIcon = iconInSvg(icons.light)
   const icon = isDark ? darkIcon : lightIcon
+  // 插到 #navigator 末尾（在 #navList、.blogStats 之后），配合 margin-left: auto 在导航栏内靠右展示；
+  // 通过 CSS 单独补齐与导航链接一致的 flex 居中与内边距。
   $('#navigator').append(
-    `<li class='mode-change ${isDark ? 'dark' : ''}'>${icon}</li>`,
+    `<li class='mode-change ${isDark ? 'dark' : ''}'><a href="javascript:void(0)">${icon}</a></li>`,
   )
   $(document).on('click', '.mode-change', function () {
     $(this).toggleClass('dark')
@@ -44,11 +46,8 @@ function setGithub() {
             ${iconInSvg(icons.github)}
         </a>
     </li>`
-  $('.mode-change').length
-    ? $('.mode-change').after($githubIcon)
-    : $('.custom-gitee').length
-      ? $('.custom-gitee').before($githubIcon)
-      : $('#navigator').prepend($githubIcon)
+  // 插在 #navList 末尾（.mode-change 之前，保持深浅色切换在最后）
+  $('#navList').append($githubIcon)
 }
 
 /**
@@ -58,18 +57,14 @@ function setGitee() {
   const { enable, color, url } = getGiteeOptions()
   if (!enable) return
   const icon = `
-    <li>
-        <a class="custom-gitee" style="color:${color};" href=${url}>
+    <li class="custom-gitee">
+        <a style="color:${color};" href="${url}" target="_blank">
             ${iconInSvg(icons.gitee)}
             <span>码云</span>
         </a>
     </li>`
 
-  $('.github-icon').length
-    ? $('.github-icon').after(icon)
-    : $('.mode-change').length
-      ? $('.mode-change').after(icon)
-      : $('#navList').prepend(icon)
+  $('#navList').append(icon)
 }
 
 /**
@@ -254,10 +249,11 @@ function setPostTitleIcon() {
 
 // 调用
 function build() {
+  // 顺序：GitHub → 码云 → 深浅色切换（深浅色按钮始终在最后）
+  setGithub()
+  setGitee()
   setModeIcon()
   setSidebarIcon()
-  setGitee()
-  setGithub()
   setIndexPosttitleIcon()
   setIndexPostLookIcon()
   setEntrylistPosttitleIcon()

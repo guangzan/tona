@@ -13,6 +13,9 @@
   li .icon {
     margin-right: 5px;
     width: 27px;
+    // 基础 .icon 为 54×54；此处只缩小宽度会让图标变成 27×54 的竖长形，
+    // 在导航栏内被纵向拉伸、与文字基线错位，故同时收窄高度保持正方形。
+    height: 27px;
   }
 }
 
@@ -96,12 +99,14 @@
 
 #navList {
   .custom-github .icon {
-    width: 54px;
+    width: 27px;
+    height: 27px;
   }
 }
 
 .mode-change .icon {
-  width: 40px;
+  width: 27px;
+  height: 27px;
   cursor: pointer;
 }
 

@@ -7,6 +7,8 @@ declare global {
   interface Window {
     /** 博客园当前博客标识（页面脚本注入） */
     currentBlogApp?: string
+    /** 博客园原生「代码行号」开关（页面脚本注入，开启时 bundle 会自行渲染行号） */
+    enableCodeLineNumber?: boolean
     /** 是否为博主 */
     isBlogOwner?: boolean
     /** 是否已登录 */

@@ -17,7 +17,11 @@ import { poll } from '../../common/utils/helpers'
 
 function buildAvatar() {
   function buildAvatar() {
-    $('#blog-news').prepend(`<img class='custom-avatar' src='${avatar}' />`)
+    // 标记个人信息卡已注入，供 index.scss 仅在此时启用 grid 布局，
+    // 避免仅有「公告」时被 grid 挤压错位。
+    $('#blog-news')
+      .addClass('has-profile')
+      .prepend(`<img class='custom-avatar' src='${avatar}' />`)
   }
   poll(() => $('#profile_block>a').length, buildAvatar)
 }

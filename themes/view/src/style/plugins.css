@@ -17,7 +17,7 @@
   --post-signature-border-radius: 2px;
   --tool-menu-background: var(--color-basic-50);
   --emoji-text-emoji-color: var(--color-basic-800);
-  --emoji-bg: var(--emoji-bg);
+  --emoji-bg: var(--color-basic-50);
   --emoji-border-color: var(--color-basic-300);
   --emoji-hover-bg: var(--color-basic-100);
   --emoji-hover-border-color: var(--color-basic-200);
