@@ -50,7 +50,6 @@
     "sass": "catalog:",
     "tona-vite": "workspace:*",
     "vite": "catalog:",
-    "vite-plugin-html": "catalog:",
     "vite-plugin-singlefile": "catalog:",
     "vite-plus": "catalog:"
   }
